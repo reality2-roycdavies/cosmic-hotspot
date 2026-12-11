@@ -33,7 +33,7 @@ pub enum Message {
     ToggleHotspot,
     OpenSettings,
     PopupClosed(Id),
-    Surface(cosmic::surface::Action),
+    Surface(cosmic::surface::Action<Message>),
 }
 
 /// Animation: dot → 1 ring → 2 rings → 3 rings → 2 rings → 1 ring → dot → repeat
@@ -163,9 +163,7 @@ impl cosmic::Application for HotspotApplet {
             }
 
             Message::Surface(action) => {
-                return cosmic::task::message(cosmic::Action::Cosmic(
-                    cosmic::app::Action::Surface(action),
-                ));
+                return cosmic::task::message(cosmic::Action::Surface(action));
             }
 
             Message::ToggleHotspot => {
