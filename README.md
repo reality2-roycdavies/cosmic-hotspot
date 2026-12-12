@@ -3,7 +3,7 @@
 A WiFi hotspot toggle applet for the [COSMIC desktop environment](https://system76.com/cosmic) on Linux. Quickly create and manage a WiFi hotspot from your panel.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Rust](https://img.shields.io/badge/rust-2021-orange.svg)
+![Rust](https://img.shields.io/badge/rust-1.93%2B-orange.svg)
 ![COSMIC](https://img.shields.io/badge/desktop-COSMIC-purple.svg)
 
 ## Features
@@ -12,20 +12,18 @@ A WiFi hotspot toggle applet for the [COSMIC desktop environment](https://system
 - **Hotspot Toggle**: Enable/disable WiFi hotspot with one click
 - **Status Icons**: Icon reflects hotspot state (active/inactive)
 - **NAT Support**: Optional polkit policy for passwordless NAT configuration
-- **Settings Page**: Configurable via the unified COSMIC applet settings app
+- **Settings Page**: Configurable via [COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings)
 
 ## Requirements
 
-**Two WiFi interfaces are required** to run a hotspot while staying connected to the internet. This typically means:
-- A built-in WiFi card **plus** a USB WiFi dongle, or
-- Two internal WiFi cards
+The applet uses NetworkManager and its `nmcli` command. Choose a Wi-Fi adapter that supports access point mode. For a Wi-Fi uplink, use a second Wi-Fi adapter for the hotspot. You can also share an Ethernet connection.
 
-One interface maintains your internet connection while the other broadcasts the hotspot.
+Before switching on the hotspot, open **Settings**, select the hotspot and internet interfaces, and replace the default network password. The applet stores it in its local configuration file.
 
 ## Screenshots
 
-![WiFi Hotspot settings in cosmic-applet-settings hub](screenshots/settings-inline.png)
-*WiFi Hotspot settings in the cosmic-applet-settings hub*
+![WiFi Hotspot settings in COSMIC Extras](screenshots/settings-inline.png)
+*WiFi Hotspot settings in COSMIC Extras*
 
 ## Installation
 
@@ -96,11 +94,11 @@ just uninstall-policy   # If NAT policy was installed
 
 ## Related COSMIC Applets
 
-This is part of a suite of custom applets for the COSMIC desktop, configurable via the [unified settings app](https://github.com/reality2-roycdavies/cosmic-applet-settings):
+These applets can share one settings window through [COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings).
 
 | Applet | Description |
 |--------|-------------|
-| **[cosmic-applet-settings](https://github.com/reality2-roycdavies/cosmic-applet-settings)** | Unified settings app for the applet suite |
+| **[COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings)** | Settings for community applets |
 | **[cosmic-runkat](https://github.com/reality2-roycdavies/cosmic-runkat)** | Animated running cat CPU indicator for the panel |
 | **[cosmic-bing-wallpaper](https://github.com/reality2-roycdavies/cosmic-bing-wallpaper)** | Daily Bing wallpaper manager with auto-update |
 | **[cosmic-pie-menu](https://github.com/reality2-roycdavies/cosmic-pie-menu)** | Radial/pie menu app launcher with gesture support |
